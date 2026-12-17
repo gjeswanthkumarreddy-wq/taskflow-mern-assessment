@@ -1,8 +1,9 @@
 # TaskFlow – Personal Task Management App
 
-A small MERN application for managing daily tasks. Users can create, view, edit, delete, complete, search, and filter tasks. Task data is stored in MongoDB.
+TaskFlow is a MERN application for managing daily tasks. Users can create, view, edit, delete, complete, search, and filter tasks. Task data is stored in MongoDB.
 
 ## Features
+
 - Create tasks with a required title and optional description
 - View all tasks and filter by all, pending, or completed
 - Search tasks by title or description
@@ -12,14 +13,15 @@ A small MERN application for managing daily tasks. Users can create, view, edit,
 - Server-side validation and error handling
 
 ## Technology stack
+
 - MongoDB with Mongoose
 - Node.js and Express.js REST API
 - React 18 with Vite
 - CSS and Lucide React icons
 
 ## Project structure
+
 ```text
-.devcontainer/devcontainer.json
 .github/workflows/ci.yml
 client/
   src/
@@ -39,44 +41,93 @@ server/
   server.js
 ```
 
-## Run in GitHub Codespaces (no Windows project folder needed)
-1. Open this repository on GitHub.
-2. Select **Code → Codespaces → Create codespace on main**.
-3. The included dev-container setup installs the backend and frontend dependencies and recommends the required Code0 extension.
-4. Create a MongoDB Atlas database (or use another reachable MongoDB instance). In the Codespaces terminal, create `server/.env` with:
-   ```env
-   PORT=5000
-   MONGO_URI=your_private_mongodb_connection_string
-   CLIENT_URL=http://localhost:5173
-   ```
-   Keep the real connection string private; never commit `.env`.
-5. In one terminal:
-   ```bash
-   cd server
-   npm run dev
-   ```
-6. In a second terminal:
-   ```bash
-   cd client
-   npm run dev -- --host 0.0.0.0
-   ```
-7. Open the forwarded frontend port 5173. If the browser reports a CORS error, set `CLIENT_URL` in `server/.env` to the exact forwarded frontend URL shown by Codespaces, then restart the backend.
+## Run locally in VS Code
 
-## Run locally (optional)
-Requires Node.js 18+ and a reachable MongoDB instance. Install dependencies in `server` and `client`, configure `server/.env`, then run `npm run dev` in each folder. The frontend normally uses `http://localhost:5173` and the API uses port 5000.
+### Prerequisites
+
+- Node.js 18 or later
+- MongoDB running locally, or a MongoDB Atlas connection string
+- Visual Studio Code
+
+### 1. Open the project
+
+Clone the public repository or open the existing project folder in VS Code:
+
+```bash
+git clone https://github.com/gjeswanthkumarreddy-wq/taskflow-mern-assessment.git
+cd taskflow-mern-assessment
+```
+
+### 2. Install backend dependencies
+
+Open a VS Code terminal:
+
+```bash
+cd server
+npm install
+```
+
+Create `server/.env` using `server/.env.example` as a template and configure:
+
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/taskflow
+CLIENT_URL=http://localhost:5173
+```
+
+Use your own MongoDB Atlas connection string for `MONGO_URI) if you are using Atlas. Keep credentials private and never commit the real `.env` file.
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+The API runs on `http://localhost:5000` by default. Check `http://localhost:5000/api/health` to verify that the API is available.
+
+### 3. Install and start the frontend
+
+Open a second VS Code terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
+
+The frontend uses `http://localhost:5000/api` by default. If you run the API at another address, set `VITE_API_URL` in `client/.env` to the API base URL.
 
 ## Environment variables
+
 Backend (`server/.env`):
+
 - `PORT` – API port (default `5000`)
 - `MONGO_URI` – MongoDB connection string
-- `CLIENT_URL` – allowed frontend origin (default `http://localhost:5173`)
+- `CLIENT_URL` – allowed frontend origin (normally `http://localhost:5173`)
 
 Frontend (`client/.env`, optional):
+
 - `VITE_API_URL` – API base URL (default `http://localhost:5000/api`)
 
 Never commit real `.env` files or credentials.
 
+## Application architecture
+
+The application follows a simple client-server architecture:
+
+1. React renders the TaskFlow interface and manages UI state.
+2. The frontend service sends HTTP requests using `fetch()` to the Express REST API.
+3. Express routes requests to the relevant task controller.
+4. Controllers use the Mongoose Task model to validate and access task documents.
+5. MongoDB stores the task documents.
+6. Express returns JSON responses and React refreshes the displayed task data.
+
+The backend is organized into configuration, routes, controllers, models, and middleware to keep responsibilities separate.
+
 ## API endpoints
+
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/api/health` | API health check |
@@ -88,31 +139,66 @@ Never commit real `.env` files or credentials.
 Task fields: `title` (required string), `description` (optional string), and `completed` (boolean).
 
 ## Tests and automated checks
+
 Backend model validation tests:
+
 ```bash
 cd server
 npm test
 ```
+
 Frontend production build:
+
 ```bash
 cd client
 npm run build
 ```
-A GitHub Actions workflow runs both checks on pushes and pull requests to `main`. Check the **Actions** tab for the actual result. Also manually verify create, list, edit, complete, delete, search, and filter, and confirm data remains after refreshing. Do not report manual workflows as tested until they have actually been run.
+
+The GitHub Actions workflow in `.github/workflows/ci.yml` runs the backend test command and frontend production build on pushes and pull requests to `main`. Check the **Actions** tab for the latest run result.
+
+The current automated backend test file covers Task model validation and defaults. Separate automated API integration tests and browser end-to-end tests (for example, Playwright or Cypress) are not currently included.
+
+The application workflows have also been manually exercised: create, edit, delete, mark complete, search, and filter. For a fresh setup, verify the health endpoint, repeat the task workflows, and refresh the page to confirm that saved data remains available.
 
 ## Screenshots / demo
-Add screenshots captured from the running application before submission. Do not use mockups as proof of a working app.
+
+Add screenshots captured from the running application before submission. Use genuine screenshots of the working application rather than mockups. A short screen recording or hosted demo can also be linked here if available.
 
 ## AI-assisted development (Code0)
-The assessment requires 3–5 genuine Code0 activities. Record only activities you personally completed with the Code0 extension, including the actual prompt, what it suggested, what you independently checked, and the outcome. Do not claim AI-assisted activities that did not happen.
 
-Suggested activity log:
-1. Component development — actual prompt, suggestion, independent checks, outcome.
-2. API integration — actual prompt, suggestion, independent checks, outcome.
-3. Database integration — actual prompt, suggestion, independent checks, outcome.
-4. Debugging/refactoring — actual prompt, suggestion, independent checks, outcome.
-5. Testing — actual prompt, suggestion, independent checks, outcome.
+The Frigga Cloud assessment required use of the Code0 VS Code extension and documentation of 3–5 development activities. Code0 was used to understand and review the existing TaskFlow codebase. The activities below were analysis/review sessions: Code0 provided explanations and recommendations, and it was not asked to modify the project files during these sessions.
+
+### Activity 1 – Understand the project architecture
+
+- **Prompt/task:** Asked Code0 to explain the MERN architecture, React frontend, Express routes, MongoDB model, and request/data flow without changing files.
+- **How Code0 helped:** Explained the route → controller → Mongoose model → MongoDB flow and how the React frontend sends requests and refreshes task data.
+- **Independent verification:** Compared the explanation with the existing `client/src` service and UI files, Express routes, controller, Task model, and server setup.
+- **Outcome:** Improved understanding of how a task moves from the React interface through the API into MongoDB.
+
+### Activity 2 – Backend code quality review
+
+- **Prompt/task:** Asked Code0 to review backend maintainability, validation, error handling, and API practices without changing files.
+- **How Code0 helped:** Identified potential improvements including allowlisting update fields, validating IDs and update payloads, consistent HTTP status codes, safer public error messages, and centralized error handling.
+- **Independent verification:** Compared the suggestions with the existing task controller, model, routes, and error middleware.
+- **Outcome:** Produced a prioritized list of backend improvements. These suggestions are review findings and should not be interpreted as changes already implemented.
+
+### Activity 3 – React frontend review
+
+- **Prompt/task:** Asked Code0 to review UI quality, component structure, state management, API integration, loading/error states, accessibility, and responsive design without modifying files.
+- **How Code0 helped:** Highlighted possible improvements to modal accessibility and keyboard behavior, mutation loading states, reusable components, centralized API handling, and the amount of logic in `App.jsx`.
+- **Independent verification:** Compared the review with the existing `App.jsx`, `App.css`, and task service implementation, and manually exercised the main task workflows.
+- **Outcome:** Identified frontend enhancements for future iterations while preserving the existing working implementation.
+
+### Activity 4 – Testing strategy review
+
+- **Prompt/task:** Asked Code0 to inspect the testing setup and recommend coverage for model validation, CRUD APIs, React workflows, search/filter behavior, and database failures.
+- **How Code0 helped:** Recommended prioritizing model validation, CRUD API integration tests, and React create/edit/delete/complete workflows; it also suggested component-level search/filter tests and optional Playwright or Cypress browser tests.
+- **Independent verification:** Checked the repository's existing `server/tests/taskModel.test.js`, backend test script, and GitHub Actions workflow. The current automated suite includes model tests; separate API integration and browser end-to-end suites are not present.
+- **Outcome:** Clarified the difference between existing automated checks and additional tests that could be added later.
 
 ## Current limitations
-- Authentication and multi-user accounts are outside the scope of this small assessment app.
-- A live MongoDB connection, full browser workflow verification, screenshots, and the genuine Code0 activity log must be completed before submission.
+
+- Authentication and multi-user accounts are outside the scope of this small assessment app; tasks are not associated with individual users.
+- Automated backend API integration tests and browser end-to-end tests are not currently included.
+- Screenshots or a demonstration link should be added before final submission.
+- Code0 review activities above document analysis and recommendations; they do not claim that suggested code changes were implemented.
