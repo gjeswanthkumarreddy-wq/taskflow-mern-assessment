@@ -162,6 +162,10 @@ The application workflows have also been manually exercised: create, edit, delet
 
 ## Screenshots / demo
 
+### TaskFlow Dashboard
+
+![TaskFlow Dashboard](Screenshot%202026-12-18%20002138.png)
+
 ![TaskFlow Dashboard](dashboard.png)
 ## AI-assisted development (Code0)
 
@@ -199,5 +203,5 @@ The Frigga Cloud assessment required use of the Code0 VS Code extension and docu
 
 - Authentication and multi-user accounts are outside the scope of this small assessment app; tasks are not associated with individual users.
 - Automated backend API integration tests and browser end-to-end tests are not currently included.
-- Screenshots or a demonstration link should be added before final submission.
+- A dashboard screenshot is included in the Screenshots / demo section. A separate hosted demonstration link is not currently included.
 - Code0 review activities above document analysis and recommendations; they do not claim that suggested code changes were implemented.
