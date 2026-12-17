@@ -75,7 +75,7 @@ MONGO_URI=mongodb://127.0.0.1:27017/taskflow
 CLIENT_URL=http://localhost:5173
 ```
 
-Use your own MongoDB Atlas connection string for `MONGO_URI) if you are using Atlas. Keep credentials private and never commit the real `.env` file.
+Use your own MongoDB Atlas connection string for `MONGO_URI` if you are using Atlas. Keep credentials private and never commit the real `.env` file.
 
 Start the backend:
 
