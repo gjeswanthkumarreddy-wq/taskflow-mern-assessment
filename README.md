@@ -19,6 +19,8 @@ A small MERN application for managing daily tasks. Users can create, view, edit,
 
 ## Project structure
 ```text
+.devcontainer/devcontainer.json
+.github/workflows/ci.yml
 client/
   src/
     services/taskService.js
@@ -37,30 +39,31 @@ server/
   server.js
 ```
 
-## Requirements
-- Node.js 18 or newer
-- npm
-- MongoDB Community Server running locally, or a MongoDB connection URI
-
-## Setup
-1. Clone this repository.
-2. Install backend dependencies:
+## Run in GitHub Codespaces (no Windows project folder needed)
+1. Open this repository on GitHub.
+2. Select **Code → Codespaces → Create codespace on main**.
+3. The included dev-container setup installs the backend and frontend dependencies and recommends the required Code0 extension.
+4. Create a MongoDB Atlas database (or use another reachable MongoDB instance). In the Codespaces terminal, create `server/.env` with:
+   ```env
+   PORT=5000
+   MONGO_URI=your_private_mongodb_connection_string
+   CLIENT_URL=http://localhost:5173
+   ```
+   Keep the real connection string private; never commit `.env`.
+5. In one terminal:
    ```bash
    cd server
-   npm install
-   ```
-3. Copy `.env.example` to `.env` inside the `server` folder and configure `MONGO_URI`.
-4. Start the backend:
-   ```bash
    npm run dev
    ```
-5. Open a second terminal from the project root, install frontend dependencies, and start Vite:
+6. In a second terminal:
    ```bash
    cd client
-   npm install
-   npm run dev
+   npm run dev -- --host 0.0.0.0
    ```
-6. Open the local URL printed by Vite (normally `http://localhost:5173`). The API uses port 5000 by default.
+7. Open the forwarded frontend port 5173. If the browser reports a CORS error, set `CLIENT_URL` in `server/.env` to the exact forwarded frontend URL shown by Codespaces, then restart the backend.
+
+## Run locally (optional)
+Requires Node.js 18+ and a reachable MongoDB instance. Install dependencies in `server` and `client`, configure `server/.env`, then run `npm run dev` in each folder. The frontend normally uses `http://localhost:5173` and the API uses port 5000.
 
 ## Environment variables
 Backend (`server/.env`):
@@ -84,27 +87,32 @@ Never commit real `.env` files or credentials.
 
 Task fields: `title` (required string), `description` (optional string), and `completed` (boolean).
 
-## Tests and manual verification
-Run the backend model validation tests:
+## Tests and automated checks
+Backend model validation tests:
 ```bash
 cd server
 npm test
 ```
-These tests cover required titles, trimming whitespace, the default pending state, and field length limits. Also verify the complete browser workflow locally: create, list, edit, complete, delete, search, and filter tasks. Confirm created data remains after refreshing the page. Do not report manual workflows as tested until you have run them.
+Frontend production build:
+```bash
+cd client
+npm run build
+```
+A GitHub Actions workflow runs both checks on pushes and pull requests to `main`. Check the **Actions** tab for the actual result. Also manually verify create, list, edit, complete, delete, search, and filter, and confirm data remains after refreshing. Do not report manual workflows as tested until they have actually been run.
 
 ## Screenshots / demo
-Add screenshots captured from your running local application here before submission.
+Add screenshots captured from the running application before submission. Do not use mockups as proof of a working app.
 
 ## AI-assisted development (Code0)
-Use the Code0 VS Code extension as required by the assessment. Fill this section with 3–5 activities you actually performed with Code0. Keep your real prompts, what Code0 suggested, what you independently checked, and the outcome. Do not claim work you did not perform.
+The assessment requires 3–5 genuine Code0 activities. Record only activities you personally completed with the Code0 extension, including the actual prompt, what it suggested, what you independently checked, and the outcome. Do not claim AI-assisted activities that did not happen.
 
-Suggested activity log format:
-1. **Component development** — Prompt: [actual prompt]. Code0 suggestion: [summary]. Independent verification: [checks]. Outcome: [actual result].
-2. **API integration** — Prompt: [actual prompt]. Code0 suggestion: [summary]. Independent verification: [checks]. Outcome: [actual result].
-3. **Database integration** — Prompt: [actual prompt]. Code0 suggestion: [summary]. Independent verification: [checks]. Outcome: [actual result].
-4. **Debugging/refactoring** — Prompt: [actual prompt]. Code0 suggestion: [summary]. Independent verification: [checks]. Outcome: [actual result].
-5. **Testing** — Prompt: [actual prompt]. Code0 suggestion: [summary]. Independent verification: [checks]. Outcome: [actual result].
+Suggested activity log:
+1. Component development — actual prompt, suggestion, independent checks, outcome.
+2. API integration — actual prompt, suggestion, independent checks, outcome.
+3. Database integration — actual prompt, suggestion, independent checks, outcome.
+4. Debugging/refactoring — actual prompt, suggestion, independent checks, outcome.
+5. Testing — actual prompt, suggestion, independent checks, outcome.
 
 ## Current limitations
 - Authentication and multi-user accounts are outside the scope of this small assessment app.
-- Screenshots and the Code0 activity log need to be completed from the actual local development session.
+- A live MongoDB connection, full browser workflow verification, screenshots, and the genuine Code0 activity log must be completed before submission.
