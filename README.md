@@ -166,7 +166,6 @@ The application workflows have also been manually exercised: create, edit, delet
 
 ![TaskFlow Dashboard](Screenshot%202026-12-18%20002138.png)
 
-![TaskFlow Dashboard](dashboard.png)
 ## AI-assisted development (Code0)
 
 The Frigga Cloud assessment required use of the Code0 VS Code extension and documentation of 3–5 development activities. Code0 was used to understand and review the existing TaskFlow codebase. The activities below were analysis/review sessions: Code0 provided explanations and recommendations, and it was not asked to modify the project files during these sessions.
