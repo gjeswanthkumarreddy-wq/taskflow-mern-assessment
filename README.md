@@ -33,6 +33,7 @@ server/
   middleware/errorMiddleware.js
   models/Task.js
   routes/taskRoutes.js
+  tests/taskModel.test.js
   server.js
 ```
 
@@ -48,12 +49,12 @@ server/
    cd server
    npm install
    ```
-3. Copy `server/.env.example` to `server/.env` and configure `MONGO_URI`.
+3. Copy `.env.example` to `.env` inside the `server` folder and configure `MONGO_URI`.
 4. Start the backend:
    ```bash
    npm run dev
    ```
-5. Open a second terminal, install frontend dependencies, and start Vite:
+5. Open a second terminal from the project root, install frontend dependencies, and start Vite:
    ```bash
    cd client
    npm install
@@ -83,8 +84,13 @@ Never commit real `.env` files or credentials.
 
 Task fields: `title` (required string), `description` (optional string), and `completed` (boolean).
 
-## Testing and verification
-Backend CRUD and frontend workflows should be verified locally before submission. Check create, list, edit, complete, delete, search, and filter actions, and confirm data remains after refreshing the page. Do not treat a feature as tested until you have run it.
+## Tests and manual verification
+Run the backend model validation tests:
+```bash
+cd server
+npm test
+```
+These tests cover required titles, trimming whitespace, the default pending state, and field length limits. Also verify the complete browser workflow locally: create, list, edit, complete, delete, search, and filter tasks. Confirm created data remains after refreshing the page. Do not report manual workflows as tested until you have run them.
 
 ## Screenshots / demo
 Add screenshots captured from your running local application here before submission.
